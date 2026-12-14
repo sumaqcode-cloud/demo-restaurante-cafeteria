@@ -1,515 +1,368 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="La Terraza Café: café de especialidad, pastelería artesanal y platos frescos en el corazón de Arequipa. Reserva tu mesa por WhatsApp.">
-    <meta name="theme-color" content="#6f4e37">
-    <title>La Terraza Café | Restaurante &amp; Cafetería en Arequipa</title>
-
-    <!-- Open Graph / Redes sociales -->
-    <meta property="og:type" content="restaurant">
-    <meta property="og:site_name" content="La Terraza Café">
-    <meta property="og:title" content="La Terraza Café | Buen café, buen momento">
-    <meta property="og:description" content="Café de especialidad, pastelería artesanal y platos frescos en el corazón de Arequipa.">
-    <meta property="og:image" content="https://laterrazacafe.pe/assets/images/hero/hero.jpg">
-    <meta property="og:url" content="https://laterrazacafe.pe/">
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:type" content="website">
     <meta property="og:locale" content="es_PE">
+    <meta property="og:url" content="https://demo-restaurante-cafeteria.sumaqcode-8e8.workers.dev/">
+    <meta property="og:title" content="La Terraza Café | Arequipa">
+    <meta property="og:description" content="Buen café, buen momento. Café de especialidad, brunch y repostería casera en Arequipa.">
+    <meta property="og:image" content="https://demo-restaurante-cafeteria.sumaqcode-8e8.workers.dev/assets/og-share.jpg">
+    <meta property="og:image:width" content="640">
+    <meta property="og:image:height" content="400">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="La Terraza Café | Buen café, buen momento">
-    <meta name="twitter:description" content="Café de especialidad, pastelería artesanal y platos frescos en el corazón de Arequipa.">
-    <meta name="twitter:image" content="https://laterrazacafe.pe/assets/images/hero/hero.jpg">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-
-    <!-- Fonts -->
+    <title>La Terraza Café | Café de especialidad, brunch y repostería en Arequipa</title>
+    <meta name="description" content="Café de especialidad, desayunos, brunch, sándwiches y postres caseros en el centro de Arequipa. Café de origen peruano, tueste propio y terraza pet friendly. Reserva por WhatsApp.">
+    <meta name="theme-color" content="#2b1d16">
+    <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
-
-    <!-- Datos estructurados para Google -->
+    <script src="config/site-config.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/contact.js" defer></script>
     <script type="application/ld+json">
     {
-        "@context": "https://schema.org",
-        "@type": "Restaurant",
-        "name": "La Terraza Café",
-        "description": "Cafetería de especialidad y restaurante en Arequipa. Café de origen, pastelería artesanal y platos frescos.",
-        "servesCuisine": ["Cafetería", "Peruana", "Postres"],
-        "priceRange": "S/ 8 - S/ 35",
-        "telephone": "+51 945 625 991",
-        "email": "hola@laterrazacafe.pe",
-        "url": "https://laterrazacafe.pe/",
-        "image": "https://laterrazacafe.pe/assets/images/hero/hero.jpg",
-        "acceptsReservations": "True",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Jr. San Martín 321",
-            "addressLocality": "Arequipa",
-            "addressCountry": "PE"
-        },
-        "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "07:00",
-                "closes": "21:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "Saturday",
-                "opens": "08:00",
-                "closes": "22:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "Sunday",
-                "opens": "08:00",
-                "closes": "20:00"
-            }
-        ],
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "reviewCount": "327"
-        }
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "La Terraza Café",
+      "description": "Café de especialidad, desayunos, brunch y repostería casera en Arequipa.",
+      "servesCuisine": ["Café", "Desayunos", "Brunch", "Repostería"],
+      "priceRange": "S/ 6 – S/ 24",
+      "telephone": "+51 945 625 991",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jr. San Martín 321",
+        "addressLocality": "Arequipa",
+        "addressCountry": "PE"
+      },
+      "openingHours": ["Mo-Fr 07:00-21:00", "Sa 08:00-22:00", "Su 08:00-20:00"]
     }
     </script>
 </head>
 <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <!-- Iconos SVG reutilizables -->
-    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <symbol id="i-coffee" viewBox="0 0 24 24">
-            <path d="M4 8h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/>
-            <path d="M16 9h1.5a2.5 2.5 0 0 1 0 5H16"/>
-            <path d="M7 2.5V4M11 2.5V4"/>
-        </symbol>
-        <symbol id="i-clock" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 7v5l3 2"/>
-        </symbol>
-        <symbol id="i-phone" viewBox="0 0 24 24">
-            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/>
-        </symbol>
-        <symbol id="i-pin" viewBox="0 0 24 24">
-            <path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 0 1 16 0Z"/>
-            <circle cx="12" cy="10" r="3"/>
-        </symbol>
-        <symbol id="i-bean" viewBox="0 0 24 24">
-            <path d="M6 18c0-6.6 5.4-12 12-12 0 6.6-5.4 12-12 12Z"/>
-            <path d="M6 18c2.5-2.5 4-5.6 4.4-9"/>
-        </symbol>
-        <symbol id="i-cake" viewBox="0 0 24 24">
-            <path d="M4 20h16"/>
-            <path d="M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/>
-            <path d="M12 12V9"/>
-            <path d="M12 6.5c.6-.7.6-1.3 0-2-.6.7-.6 1.3 0 2Z"/>
-        </symbol>
-        <symbol id="i-laptop" viewBox="0 0 24 24">
-            <rect x="4" y="5" width="16" height="11" rx="2"/>
-            <path d="M2 20h20"/>
-        </symbol>
-        <symbol id="i-bag" viewBox="0 0 24 24">
-            <path d="M6 7h12l1.2 13H4.8L6 7Z"/>
-            <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
-        </symbol>
-        <symbol id="i-star" viewBox="0 0 24 24">
-            <path d="m12 3 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.2l5.9-.8L12 3Z"/>
-        </symbol>
-        <symbol id="i-whatsapp" viewBox="0 0 24 24">
-            <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/>
-            <path d="M9.3 7.6c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.3 0 1.4 1 2.7 1.1 2.9.1.2 1.9 3 4.6 4.1 2.2.9 2.7.7 3.2.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.7-1.8Z"/>
-        </symbol>
-        <symbol id="i-facebook" viewBox="0 0 24 24">
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2Z"/>
-        </symbol>
-        <symbol id="i-instagram" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r="0.8"/>
-        </symbol>
-        <symbol id="i-tiktok" viewBox="0 0 24 24">
-            <path d="M16.5 3c.3 2.2 1.8 3.7 4 4v3c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a3 3 0 1 0 2 2.8V3h3Z"/>
-        </symbol>
-        <symbol id="i-arrow" viewBox="0 0 24 24">
-            <path d="M5 12h14M13 6l6 6-6 6"/>
-        </symbol>
-        <symbol id="i-check" viewBox="0 0 24 24">
-            <path d="M20 6 9 17l-5-5"/>
-        </symbol>
-    </svg>
-
-    <!-- 01 · Header + Hero -->
-    <header class="site-header" id="inicio">
-        <div class="container nav-wrap">
-            <a class="brand" href="#inicio">
-                <img src="assets/favicon.svg" alt="" class="brand-logo" width="44" height="44">
-                <div class="brand-text">
-                    <span class="business-name" data-config="businessName">La Terraza Café</span>
-                    <small class="tagline" data-config="tagline">Buen café, buen momento.</small>
-                </div>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand">
+                <svg class="brand-arch" viewBox="0 0 40 48" aria-hidden="true">
+                    <path d="M4 46V22a16 16 0 0 1 32 0v24" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <path d="M12 38h16l-2 6h-12z" fill="currentColor"/>
+                    <path d="M28 40h3a3 3 0 0 0 0-6h-3" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <path d="M17 32c-2-3 2-4 0-7M22 32c-2-3 2-4 0-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-text">La Terraza<small>café · desde <span data-config="since">2019</span></small></span>
             </a>
 
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
+            <nav id="site-nav" class="site-nav" aria-label="Principal">
+                <a href="#carta">La carta</a>
+                <a href="#cafe">Nuestro café</a>
+                <a href="#local">El local</a>
+                <a href="#visita">Visítanos</a>
+                <a href="#reserva" class="btn btn-terra nav-cta">Reservar mesa</a>
+            </nav>
+
+            <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
                 <span></span><span></span><span></span>
             </button>
-
-            <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-                <a href="#inicio">Inicio</a>
-                <a href="#menu">Carta</a>
-                <a href="#nosotros">Nosotros</a>
-                <a href="#galeria">Galería</a>
-                <a href="#contacto">Contacto</a>
-                <a class="nav-cta" data-whatsapp="reservation" href="#">Reservar mesa</a>
-            </nav>
         </div>
     </header>
+    <div class="nav-overlay" aria-hidden="true"></div>
 
     <main id="contenido">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <p class="eyebrow">Cafetería de especialidad · Arequipa</p>
-                    <h1>Siente el aroma de un <em>buen café.</em></h1>
-                    <p class="hero-copy">Café de origen, pastelería artesanal y platos frescos en un espacio cálido en el corazón de Arequipa. Un lugar para quedarse.</p>
+
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="overline"><span class="live-dot" aria-hidden="true"></span>Café de especialidad · Arequipa</p>
+                    <h1>Buen café,<br><em>buen momento.</em></h1>
+                    <p class="hero-lead">Un rincón cálido en el centro de Arequipa para desayunar sin apuro, almorzar algo rico o quedarte la tarde con un filtrado y un buen postre.</p>
                     <div class="hero-actions">
-                        <a href="#menu" class="button button-primary">Ver la carta</a>
-                        <a href="#" class="button button-outline" data-whatsapp="reservation">Reservar mesa</a>
+                        <a href="#reserva" class="btn btn-terra">Reservar mesa</a>
+                        <a href="#carta" class="btn btn-line">Ver la carta</a>
+                    </div>
+                    <ul class="hero-facts" data-hero-facts></ul>
+                    <div class="hero-meta">
+                        <div class="rating">
+                            <strong data-rating-score>4.8</strong>
+                            <span class="stars" aria-hidden="true">★★★★★</span>
+                            <small data-rating-text>327 reseñas en Google</small>
+                        </div>
+                        <span class="status" data-open-status></span>
                     </div>
                 </div>
-                <div class="hero-media">
-                    <img src="assets/images/hero/hero.jpg" alt="Interior de La Terraza Café, con mesas de madera y barra de café" width="1600" height="1100" fetchpriority="high">
-                    <div class="hero-badge">
-                        <strong data-config-rating>4.8</strong>
-                        <span class="stars" aria-hidden="true">★★★★★</span>
-                        <small><span data-config-review-count>327</span> reseñas en Google</small>
+
+                <div class="hero-visual">
+                    <figure class="arch arch-main">
+                        <img src="assets/images/hero/hero.jpg" alt="Tres tazas de café de La Terraza brindando sobre una mesa de madera" width="1200" height="1500" fetchpriority="high">
+                    </figure>
+                    <figure class="arch-circle">
+                        <img src="assets/images/hero/hero-detail.jpg" alt="Latte art de la casa en una taza blanca" width="900" height="900">
+                    </figure>
+                    <div class="hero-note">
+                        <span>Hoy recomendamos</span>
+                        <strong>Flat white</strong>
+                    </div>
+                    <div class="hero-stamp" aria-hidden="true">
+                        <span>Tueste propio</span>
+                        <strong>cada semana</strong>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 02 · Información rápida -->
-        <section class="quick-info" aria-label="Información del local">
-            <div class="container quick-grid">
-                <div class="info-item">
-                    <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-coffee"></use></svg></span>
-                    <div>
-                        <small>Especialidad</small>
-                        <strong>Café de origen</strong>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
-                    <div>
-                        <small>Horario</small>
-                        <strong data-config="scheduleSummary">Lun - Dom · desde las 7:00 a.m.</strong>
-                    </div>
-                </div>
-                <a href="tel:+51945625991" class="info-item" data-phone-link>
-                    <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
-                    <div>
-                        <small>Reservas / Llámanos</small>
-                        <strong data-config="phoneDisplay">+51 945 625 991</strong>
-                    </div>
-                </a>
-                <div class="info-item">
-                    <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
-                    <div>
-                        <small>Ubicación</small>
-                        <strong data-config="address">Jr. San Martín 321</strong>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <div class="marquee" data-marquee aria-hidden="true"></div>
 
-        <!-- 03 · Categorías del Menú -->
-        <section class="section categories-section">
+        <!-- SEGÚN LA HORA -->
+        <section class="section ahora" id="ahora">
             <div class="container">
-                <div class="section-heading centered">
-                    <p class="eyebrow">Explora nuestras opciones</p>
-                    <h2>Categorías del <em>menú</em></h2>
-                </div>
-                <div class="categories-grid" id="categories-list">
-                    <!-- Se llena con catalog.js -->
-                </div>
-            </div>
-        </section>
-
-        <!-- 04 · Platos / Bebidas Destacados -->
-        <section class="section section-alt products-section" id="menu">
-            <div class="container">
-                <div class="section-heading">
-                    <div class="heading-content">
-                        <p class="eyebrow">La sugerencia del chef</p>
-                        <h2>Nuestra <em>carta</em></h2>
+                <div class="section-head split reveal">
+                    <div>
+                        <p class="overline">Tu momento en La Terraza</p>
+                        <h2>¿Qué hora es <em>para ti?</em></h2>
                     </div>
-                    <div class="filter-controls" role="group" aria-label="Filtrar la carta por categoría">
-                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
-                    </div>
+                    <p class="section-sub">La carta cambia con el día. Elige tu momento y mira lo que tenemos preparado.</p>
                 </div>
-                <div class="products-grid" id="products-list">
-                    <!-- Se llena con catalog.js -->
-                </div>
-                <div class="products-cta centered">
-                    <p>¿Tienes alguna duda sobre alérgenos o ingredientes? ¡Escríbenos!</p>
-                    <a href="#" class="button button-whatsapp" data-whatsapp="general">
-                        <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-                        Consultar por WhatsApp
-                    </a>
-                </div>
+                <div class="moment-tabs" role="tablist" aria-label="Momentos del día" data-moment-tabs></div>
+                <div class="moment" data-moment aria-live="polite"></div>
             </div>
         </section>
 
-        <!-- 05 · Promociones -->
-        <section class="section promos-section">
+        <!-- FAVORITOS -->
+        <section class="section favoritos" id="favoritos">
             <div class="container">
-                <div class="section-heading centered">
-                    <p class="eyebrow">Combos especiales</p>
-                    <h2>Promociones de <em>temporada</em></h2>
+                <div class="section-head center reveal">
+                    <p class="overline">Hecho en casa</p>
+                    <h2>Los favoritos de <em>la casa</em></h2>
+                    <p class="section-sub center">Tres clásicos que no fallan. Si es tu primera vez, empieza por aquí.</p>
                 </div>
-                <div class="promos-grid" id="promos-list">
-                    <!-- Se llena con catalog.js -->
+                <div class="fav-grid" data-favorites></div>
+                <p class="section-foot"><a href="#carta">Ver la carta completa <span aria-hidden="true">→</span></a></p>
+            </div>
+        </section>
+
+        <!-- CARTA -->
+        <section class="section carta" id="carta">
+            <div class="container">
+                <div class="carta-head reveal">
+                    <div>
+                        <p class="overline">Hecho cada mañana</p>
+                        <h2>La <em>carta</em></h2>
+                    </div>
+                    <div class="carta-tabs" role="tablist" aria-label="Secciones de la carta" data-carta-tabs></div>
+                </div>
+
+                <div class="carta-intro" data-carta-intro></div>
+                <div class="carta-grid" data-carta></div>
+
+                <div class="carta-foot">
+                    <p class="carta-note">Precios en soles, incluyen IGV. Pregúntanos por opciones sin gluten, veganas y por la leche vegetal sin costo adicional.</p>
+                    <p class="carta-note small">Todos los cafés se pueden pedir para llevar. Trae tu taza y te descontamos S/ 2.</p>
                 </div>
             </div>
         </section>
 
-        <!-- 06 · Nosotros -->
-        <section class="section section-alt about-section" id="nosotros">
-            <div class="container about-grid">
-                <div class="about-media">
-                    <img src="assets/images/about/local.jpg" alt="Barista preparando café en La Terraza Café" width="1200" height="900" loading="lazy">
-                </div>
-                <div class="about-content">
-                    <p class="eyebrow">Nuestra historia</p>
-                    <h2>Más que café, una <em>experiencia.</em></h2>
-                    <p data-config="aboutText">La Terraza Café nació del deseo de crear un espacio cálido donde la comunidad se reencuentra. Con café de origen local y platos preparados con ingredientes frescos, somos el punto de encuentro para disfrutar del buen momento.</p>
-                    <ul class="check-list">
-                        <li>Granos seleccionados de productores locales.</li>
-                        <li>Ingredientes 100% frescos y de calidad.</li>
-                        <li>Ambiente climatizado con Wi-Fi libre.</li>
-                        <li>Opciones vegetarianas y sin gluten.</li>
+        <!-- NUESTRO CAFÉ -->
+        <section class="section cafe" id="cafe">
+            <div class="container cafe-inner">
+                <figure class="cafe-photo reveal">
+                    <img src="assets/images/about/beans.jpg" alt="Granos de café tostado de La Terraza" width="1000" height="1250" loading="lazy">
+                    <figcaption class="cafe-stamp">
+                        <strong>Tueste propio</strong>
+                        <span>lotes pequeños · cada lunes</span>
+                    </figcaption>
+                </figure>
+                <div class="cafe-copy reveal">
+                    <p class="overline overline-light">Nuestro café</p>
+                    <h2>De la chacra a tu <em>taza.</em></h2>
+                    <p>Trabajamos con café de altura de pequeños productores de Cajamarca, Cusco y Amazonas. Tostamos cada semana en pequeños lotes para que llegue a tu taza con todo su aroma. Nuestro blend de la casa mezcla chocolate, panela y fruta madura: dulce, limpio y fácil de tomar.</p>
+                    <ul class="cafe-facts">
+                        <li><strong>1,800</strong><span>m s. n. m.</span></li>
+                        <li><strong>7</strong><span>días desde el tueste</span></li>
+                        <li><strong>4</strong><span>métodos de preparación</span></li>
+                        <li><strong>100%</strong><span>café peruano</span></li>
                     </ul>
+                    <ul class="methods">
+                        <li><b>Espresso</b><span>intenso · cacao</span></li>
+                        <li><b>V60</b><span>limpio · frutal</span></li>
+                        <li><b>Chemex</b><span>dulce · panela</span></li>
+                        <li><b>Prensa francesa</b><span>redondo · con cuerpo</span></li>
+                    </ul>
+                    <a class="cafe-link" href="#grano">Llévate café en grano <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
 
-        <!-- 07 · Ventajas y Servicios -->
-        <section class="section features-section">
+        <!-- CAFÉ EN GRANO -->
+        <section class="section grano" id="grano">
             <div class="container">
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-bean"></use></svg></span>
-                        <h3>Granos de origen</h3>
-                        <p>Trabajamos directo con agricultores para ofrecer un café de especialidad único.</p>
+                <div class="grano-head reveal">
+                    <div>
+                        <p class="overline">Para seguir en casa</p>
+                        <h2>Café para <em>tu cocina</em></h2>
                     </div>
-                    <div class="feature-card">
-                        <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-cake"></use></svg></span>
-                        <h3>Pastelería artesanal</h3>
-                        <p>Postres recién horneados cada mañana para acompañar tu taza.</p>
-                    </div>
-                    <div class="feature-card">
-                        <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-laptop"></use></svg></span>
-                        <h3>Espacio coworking</h3>
-                        <p>Mesas cómodas, enchufes y conexión rápida para trabajar o estudiar.</p>
-                    </div>
-                    <div class="feature-card">
-                        <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg></span>
-                        <h3>Delivery &amp; pick up</h3>
-                        <p>Pide por WhatsApp y retira o recibe en la comodidad de tu casa.</p>
-                    </div>
+                    <p class="section-sub">Tostado a pedido, en grano o molido. Te asesoramos según tu cafetera y tu forma de prepararlo.</p>
                 </div>
+                <div class="grano-grid" data-beans></div>
+                <p class="grano-note"><span data-beans-note></span> <a data-wa="grano" href="#">Pedir por WhatsApp <span aria-hidden="true">→</span></a></p>
             </div>
         </section>
 
-        <!-- 08 · Galería -->
-        <section class="section section-alt gallery-section" id="galeria">
+        <!-- GALERÍA -->
+        <section class="section local" id="local">
             <div class="container">
-                <div class="section-heading centered">
-                    <p class="eyebrow">Nuestro espacio</p>
-                    <h2>Un rincón para <em>quedarse.</em></h2>
+                <div class="section-head center reveal">
+                    <p class="overline">El lugar</p>
+                    <h2>Un rincón para <em>quedarse</em></h2>
+                    <p class="section-sub center">Luz natural, plantas, madera y el ruido justo de la barra. Así se ve un día en La Terraza.</p>
                 </div>
-                <div class="gallery-grid" id="gallery-list">
-                    <!-- Se llena con catalog.js -->
-                </div>
+                <div class="gallery" data-gallery></div>
+                <p class="section-foot">Síguenos en <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">→</span></a></p>
             </div>
         </section>
 
-        <!-- 09 · Testimonios -->
-        <section class="section testimonials-section">
+        <!-- OPINIONES -->
+        <section class="section opiniones" aria-labelledby="opiniones-title">
             <div class="container">
-                <div class="section-heading centered">
-                    <p class="eyebrow">Lo que dicen nuestros clientes</p>
-                    <h2>Reseñas <em>reales.</em></h2>
+                <div class="section-head center reveal">
+                    <p class="overline">Lo que dicen</p>
+                    <h2 id="opiniones-title">Clientes <em>contentos</em></h2>
+                    <p class="google-badge"><span data-rating-score>4.8</span> <span class="stars" aria-hidden="true">★★★★★</span> en Google · <span data-rating-count>327</span> reseñas</p>
                 </div>
-                <div class="testimonials-grid" id="testimonials-list">
-                    <!-- Se llena con catalog.js -->
-                </div>
+                <div class="quotes" data-testimonials></div>
             </div>
         </section>
 
-        <!-- 10 · Ubicación y contacto -->
-        <section class="section section-alt contact-section" id="contacto">
-            <div class="container contact-grid">
-                <div class="contact-info">
-                    <div class="section-heading">
-                        <p class="eyebrow">Reservas y consultas</p>
-                        <h2>¿Mesa para cuántos? <em>Escríbenos.</em></h2>
-                    </div>
-                    <p>Haz tu reserva de mesa o solicita información para eventos pequeños. Te respondemos por WhatsApp en minutos.</p>
-                    <div class="contact-methods">
-                        <div class="method-item">
-                            <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
-                            <div>
-                                <strong>Dirección</strong>
-                                <p data-config="address">Jr. San Martín 321, Arequipa</p>
-                            </div>
-                        </div>
-                        <div class="method-item">
-                            <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
-                            <div>
-                                <strong>Teléfono</strong>
-                                <p><a href="tel:+51945625991" data-config="phoneDisplay">+51 945 625 991</a></p>
-                            </div>
-                        </div>
-                        <div class="method-item">
-                            <span class="method-icon"><svg class="icon" aria-hidden="true"><use href="#i-coffee"></use></svg></span>
-                            <div>
-                                <strong>Correo</strong>
-                                <p><a href="mailto:hola@laterrazacafe.pe" data-config="email">hola@laterrazacafe.pe</a></p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="#" data-social="facebook" aria-label="Facebook de La Terraza Café">
-                            <svg class="icon" aria-hidden="true"><use href="#i-facebook"></use></svg>
-                        </a>
-                        <a href="#" data-social="instagram" aria-label="Instagram de La Terraza Café">
-                            <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
-                        </a>
-                        <a href="#" data-social="tiktok" aria-label="TikTok de La Terraza Café">
-                            <svg class="icon icon-fill" aria-hidden="true"><use href="#i-tiktok"></use></svg>
-                        </a>
-                    </div>
+        <!-- PREGUNTAS FRECUENTES -->
+        <section class="section faq" id="preguntas">
+            <div class="container faq-inner">
+                <div class="faq-copy reveal">
+                    <p class="overline">Antes de venir</p>
+                    <h2>Preguntas <em>frecuentes</em></h2>
+                    <p>Si no encuentras lo que buscas, escríbenos por WhatsApp. Respondemos durante el horario de atención.</p>
+                    <a class="btn btn-line" data-wa="general" href="#">Escribir por WhatsApp</a>
                 </div>
-                <div class="contact-form-wrap">
-                    <form id="contact-form" class="contact-form">
-                        <div class="form-group">
-                            <label for="name">Nombre</label>
-                            <input type="text" id="name" name="name" placeholder="Tu nombre completo" autocomplete="name" required>
+                <div class="faq-list reveal" data-faq></div>
+            </div>
+        </section>
+
+        <!-- RESERVA Y VISITA -->
+        <section class="section reserva" id="reserva">
+            <div class="container reserva-inner">
+                <div class="reserva-copy reveal">
+                    <p class="overline">Te guardamos un lugar</p>
+                    <h2>Reserva tu <em>mesa</em></h2>
+                    <p class="section-sub">Elige el día, la hora y dónde quieres sentarte. Te confirmamos por WhatsApp en menos de 10 minutos durante el horario de atención.</p>
+
+                    <form class="reserva-form" data-wa-form data-intro="Hola, quiero reservar una mesa en La Terraza Café:" novalidate>
+                        <div class="field">
+                            <label for="r-nombre">Nombre</label>
+                            <input id="r-nombre" type="text" required data-label="Nombre" autocomplete="name" placeholder="¿A nombre de quién?">
                         </div>
-                        <div class="form-group">
-                            <label for="phone">Teléfono</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Ej. 977 712 345" autocomplete="tel" required>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="fecha">Fecha</label>
-                                <input type="date" id="fecha" name="fecha" required>
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="r-personas">Personas</label>
+                                <select id="r-personas" required data-label="Personas">
+                                    <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7 a 10">7 a 10</option><option value="Más de 10">Más de 10</option>
+                                </select>
                             </div>
-                            <div class="form-group">
-                                <label for="hora">Hora</label>
-                                <input type="time" id="hora" name="hora" min="07:00" max="22:00" required>
+                            <div class="field">
+                                <label for="r-dia">Día</label>
+                                <input id="r-dia" type="date" required data-label="Día" data-date-min>
                             </div>
-                            <div class="form-group">
-                                <label for="personas">Personas</label>
-                                <select id="personas" name="personas" required>
-                                    <option value="" selected disabled>—</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                    <option value="5">5</option>
-                                    <option value="6">6</option>
-                                    <option value="7">7</option>
-                                    <option value="8">8</option>
-                                    <option value="9 o más">9 o más</option>
+                            <div class="field">
+                                <label for="r-hora">Hora</label>
+                                <select id="r-hora" required data-label="Hora" data-slot-select>
+                                    <option value="">—</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label for="message">Mensaje / Comentarios</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Cuéntanos si es una ocasión especial, si necesitas una mesa con enchufe o alguna preferencia alimentaria..."></textarea>
+                        <fieldset class="zones">
+                            <legend>¿Dónde prefieres?</legend>
+                            <label><input type="radio" name="zona" value="Terraza" checked data-label="Zona"> Terraza</label>
+                            <label><input type="radio" name="zona" value="Salón" data-label="Zona"> Salón</label>
+                            <label><input type="radio" name="zona" value="Barra" data-label="Zona"> Barra</label>
+                        </fieldset>
+                        <div class="field">
+                            <label for="r-nota">¿Alguna ocasión especial? <span class="opt">(opcional)</span></label>
+                            <input id="r-nota" type="text" data-label="Ocasión" placeholder="Cumpleaños, reunión de trabajo, estudio…">
                         </div>
-                        <button type="submit" class="button button-primary full-width">
-                            <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
-                            Reservar por WhatsApp
-                        </button>
-                        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                        <button type="submit" class="btn btn-terra btn-block">Reservar por WhatsApp</button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
+                        <p class="form-fine">Al enviar, se abrirá WhatsApp con tu mensaje listo. No cobramos por reservar.</p>
                     </form>
                 </div>
-            </div>
-        </section>
 
-        <!-- Mapa -->
-        <section class="map-section" aria-label="Ubicación en el mapa">
-            <div class="map-container" id="map-wrap">
-                <!-- Se llena con main.js -->
+                <aside class="visita reveal" id="visita">
+                    <figure class="arch arch-small">
+                        <img src="assets/images/about/interior.jpg" alt="Interior de La Terraza Café con mesas de madera y luz natural" width="1200" height="900" loading="lazy">
+                    </figure>
+                    <div class="visita-card">
+                        <p class="overline">Visítanos</p>
+                        <h3><span data-config="address">Jr. San Martín 321</span></h3>
+                        <p><span data-config="district">Cercado, a dos cuadras de la Plaza de Armas</span> · <span data-config="city">Arequipa, Perú</span></p>
+                        <ul class="schedule" data-schedule></ul>
+                        <div class="visita-links">
+                            <a href="#" data-map-link>Cómo llegar <span aria-hidden="true">→</span></a>
+                            <a data-tel href="#"><span data-config="phoneDisplay">+51 945 625 991</span></a>
+                        </div>
+                    </div>
+                    <div class="map-frame">
+                        <iframe data-map-embed title="Mapa de La Terraza Café" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <p class="visita-note">Terraza pet friendly · Wifi libre · Enchufes en salón y barra.</p>
+                </aside>
             </div>
         </section>
     </main>
 
-    <!-- 11 · Footer -->
     <footer class="site-footer">
-        <div class="container footer-grid">
+        <div class="container footer-top">
             <div class="footer-brand">
-                <div class="brand">
-                    <img src="assets/favicon.svg" alt="" width="36" height="36">
-                    <strong data-config="businessName">La Terraza Café</strong>
-                </div>
-                <p data-config="footerText">Café de origen local, platos frescos y atención cálida en cada visita.</p>
-                <div class="social-links footer-social">
-                    <a href="#" data-social="facebook" aria-label="Facebook de La Terraza Café">
-                        <svg class="icon" aria-hidden="true"><use href="#i-facebook"></use></svg>
-                    </a>
-                    <a href="#" data-social="instagram" aria-label="Instagram de La Terraza Café">
-                        <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
-                    </a>
-                    <a href="#" data-social="tiktok" aria-label="TikTok de La Terraza Café">
-                        <svg class="icon icon-fill" aria-hidden="true"><use href="#i-tiktok"></use></svg>
-                    </a>
-                </div>
+                <span class="brand-text brand-text-light">La Terraza<small>café · desde <span data-config="since">2019</span></small></span>
+                <p class="footer-tag" data-config="tagline">Buen café, buen momento.</p>
+                <p class="footer-desc">Café de especialidad, brunch y repostería casera en el centro de Arequipa. Un lugar para volver.</p>
+                <div class="social" data-social></div>
             </div>
-            <div class="footer-links">
-                <h3>Enlaces</h3>
-                <nav aria-label="Enlaces del pie de página">
-                    <a href="#inicio">Inicio</a>
-                    <a href="#menu">Carta</a>
-                    <a href="#nosotros">Nosotros</a>
-                    <a href="#galeria">Galería</a>
-                    <a href="#contacto">Contacto</a>
-                </nav>
+
+            <nav class="footer-col" aria-label="Enlaces del sitio">
+                <h4>Explora</h4>
+                <a href="#carta">La carta</a>
+                <a href="#cafe">Nuestro café</a>
+                <a href="#grano">Café en grano</a>
+                <a href="#local">El local</a>
+                <a href="#reserva">Reservar mesa</a>
+            </nav>
+
+            <div class="footer-col" data-hide-empty>
+                <h4>Horario</h4>
+                <ul class="schedule" data-schedule></ul>
             </div>
-            <div class="footer-schedule">
-                <h3>Atención</h3>
-                <ul id="schedule-list">
-                    <!-- Se llena con main.js -->
-                </ul>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p><span data-config="address">Jr. San Martín 321</span><br><span data-config="district">Cercado, Arequipa</span></p>
+                <a data-tel href="#"><span data-config="phoneDisplay">+51 945 625 991</span></a>
+                <a data-mail href="#"><span data-config="email">hola@laterrazacafe.pe</span></a>
+                <a href="#" data-map-link>Cómo llegar</a>
             </div>
         </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; <span id="current-year"></span> <span data-config="businessName">La Terraza Café</span>. Todos los derechos reservados.</p>
-                <p class="dev-credit">Diseñado por <strong>Sumaq Code Studio</strong></p>
-            </div>
+
+        <div class="container footer-bottom">
+            <p>© <span data-year>2026</span> La Terraza Café. Negocio ficticio de demostración.</p>
+            <p>Demo creada por <a href="https://sumaqcodestudio.com/" target="_blank" rel="noopener">SumaqCodeStudio</a> · ¿Quieres una así? <a href="https://wa.me/51945625991?text=Hola%2C%20vi%20la%20demo%20de%20cafeter%C3%ADa%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Escríbenos</a></p>
         </div>
     </footer>
 
-    <!-- Botón flotante de WhatsApp -->
-    <a href="#" class="whatsapp-float" data-whatsapp="general" aria-label="Escríbenos por WhatsApp">
-        <svg class="icon icon-fill" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+    <a class="wa-float" data-wa="general" href="#" aria-label="Escribir por WhatsApp">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.5-.5-1-1.1-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2 0 .9.4 1.8.9 2.5 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .1 1.4.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.5-.3z"/></svg>
     </a>
-
-    <!-- Scripts -->
-    <script src="config/site-config.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/catalog.js"></script>
-    <script src="js/contact.js"></script>
 </body>
 </html>

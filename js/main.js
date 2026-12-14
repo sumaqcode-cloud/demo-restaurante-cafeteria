@@ -1,178 +1,229 @@
-/**
- * Main JS - La Terraza Café
- * Sumaq Code Studio
- */
+/* =========================================================
+   main.js — Funciones comunes de la plantilla
+   SumaqCodeStudio · HTML, CSS y JavaScript puro
+   Lee todo desde config/site-config.js (window.siteConfig)
+   ========================================================= */
+(function () {
+    'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-    initApp();
-});
+    document.documentElement.classList.add('js');
 
-function initApp() {
-    loadConfig();
-    initMobileMenu();
-    updateFooterYear();
-    initWhatsAppLinks();
-    initWhatsAppFloat();
-}
+    var cfg = window.siteConfig || {};
 
-/**
- * Carga la configuración global en los elementos con data-config
- */
-function loadConfig() {
-    const config = window.siteConfig;
-    if (!config) return;
-
-    // Textos simples
-    document.querySelectorAll('[data-config]').forEach(el => {
-        const key = el.getAttribute('data-config');
-        if (config[key] !== undefined) {
-            el.textContent = config[key];
-        }
-    });
-
-    // Valoración de Google
-    document.querySelectorAll('[data-config-rating]').forEach(el => {
-        if (config.rating) el.textContent = config.rating.score;
-    });
-    document.querySelectorAll('[data-config-review-count]').forEach(el => {
-        if (config.rating) el.textContent = config.rating.count;
-    });
-
-    // Links de teléfono
-    document.querySelectorAll('[data-phone-link]').forEach(el => {
-        el.href = `tel:${config.phone}`;
-    });
-
-    // Links de email
-    document.querySelectorAll('[data-email-link]').forEach(el => {
-        el.href = `mailto:${config.email}`;
-    });
-
-    // Redes sociales
-    document.querySelectorAll('[data-social]').forEach(el => {
-        const platform = el.getAttribute('data-social');
-        if (config.social && config.social[platform]) {
-            el.href = config.social[platform];
-            el.target = '_blank';
-            el.rel = 'noopener';
-        } else {
-            el.style.display = 'none';
-        }
-    });
-
-    // Horario en el footer
-    const scheduleList = document.getElementById('schedule-list');
-    if (scheduleList && config.schedule) {
-        scheduleList.innerHTML = config.schedule.map(item => `
-            <li>
-                <span>${item[0]}</span>
-                <span>${item[1]}</span>
-            </li>
-        `).join('');
-    }
-
-    // Mapa
-    const mapWrap = document.getElementById('map-wrap');
-    if (mapWrap && config.mapEmbedUrl) {
-        const iframe = document.createElement('iframe');
-        iframe.src = config.mapEmbedUrl;
-        iframe.title = `Ubicación de ${config.businessName} en Google Maps`;
-        iframe.loading = 'lazy';
-        iframe.referrerPolicy = 'no-referrer-when-downgrade';
-        iframe.setAttribute('allowfullscreen', '');
-        mapWrap.appendChild(iframe);
-    }
-}
-
-/**
- * Menú móvil accesible
- */
-function initMobileMenu() {
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.main-nav');
-    if (!toggle || !nav) return;
-
-    const links = nav.querySelectorAll('a');
-    const mq = window.matchMedia('(max-width: 768px)');
-
-    const isOpen = () => nav.classList.contains('active');
-
-    const syncInert = () => {
-        if (mq.matches && !isOpen()) {
-            nav.setAttribute('inert', '');
-        } else {
-            nav.removeAttribute('inert');
+    /* ---------- Utilidades públicas (las usa catalog.js) ---------- */
+    var SC = window.SC = {
+        cfg: cfg,
+        get: function (path) {
+            return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, cfg);
+        },
+        waUrl: function (text) {
+            return 'https://wa.me/' + (cfg.whatsapp || '') + (text ? '?text=' + encodeURIComponent(text) : '');
+        },
+        money: function (v) {
+            var n = Number(v);
+            if (isNaN(n)) return v;
+            var parts = n.toFixed(2).split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            return (cfg.currency || 'S/') + ' ' + parts.join('.');
+        },
+        esc: function (s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        },
+        reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        limaNow: function () {
+            try {
+                var parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'America/Lima', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false
+                }).formatToParts(new Date());
+                var map = {};
+                parts.forEach(function (p) { map[p.type] = p.value; });
+                var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+                return { day: days[map.weekday], min: (parseInt(map.hour, 10) % 24) * 60 + parseInt(map.minute, 10) };
+            } catch (e) {
+                var d = new Date();
+                return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() };
+            }
+        },
+        toMin: function (t) {
+            var x = String(t).split(':');
+            return (+x[0] || 0) * 60 + (+x[1] || 0);
         }
     };
 
-    const closeMenu = () => {
-        nav.classList.remove('active');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Abrir menú');
-        syncInert();
-    };
+    /* ---------- Textos desde la configuración ---------- */
+    document.querySelectorAll('[data-config]').forEach(function (el) {
+        var v = SC.get(el.getAttribute('data-config'));
+        if (v != null && v !== '') el.textContent = v;
+    });
+    document.querySelectorAll('[data-config-html]').forEach(function (el) {
+        var v = SC.get(el.getAttribute('data-config-html'));
+        if (v != null && v !== '') el.innerHTML = v;
+    });
 
-    toggle.addEventListener('click', () => {
-        const open = !isOpen();
-        nav.classList.toggle('active', open);
+    /* ---------- Enlaces de contacto ---------- */
+    document.querySelectorAll('[data-wa]').forEach(function (a) {
+        var key = a.getAttribute('data-wa');
+        var msg = (cfg.messages && cfg.messages[key]) || key || '';
+        a.href = SC.waUrl(msg);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    });
+    document.querySelectorAll('[data-tel]').forEach(function (a) {
+        a.href = 'tel:+' + String(cfg.phone || '').replace(/\D/g, '');
+    });
+    document.querySelectorAll('[data-mail]').forEach(function (a) {
+        if (!cfg.email) { a.closest('[data-hide-empty]') ? a.closest('[data-hide-empty]').remove() : a.remove(); return; }
+        a.href = 'mailto:' + cfg.email;
+    });
+    document.querySelectorAll('[data-map-link]').forEach(function (a) {
+        a.href = cfg.mapLink || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.address + ', ' + cfg.city));
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    });
+    document.querySelectorAll('iframe[data-map-embed]').forEach(function (f) {
+        f.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(cfg.address + ', ' + cfg.city) + '&z=16&output=embed';
+    });
+
+    /* ---------- Horarios ---------- */
+    document.querySelectorAll('[data-schedule]').forEach(function (list) {
+        list.innerHTML = (cfg.schedule || []).map(function (r) {
+            return '<li><span>' + SC.esc(r[0]) + '</span><strong>' + SC.esc(r[1]) + '</strong></li>';
+        }).join('');
+    });
+
+    /* ---------- Abierto / Cerrado ---------- */
+    function openState() {
+        var oh = cfg.openingHours;
+        if (!oh || !oh.days) return null;
+        var now = SC.limaNow();
+        var today = oh.days[now.day];
+        if (!today) return { open: false };
+        var o = SC.toMin(today[0]), c = SC.toMin(today[1]);
+        return { open: now.min >= o && now.min < c, closes: today[1], opens: today[0] };
+    }
+    function prettyTime(t) {
+        var x = String(t).split(':');
+        var h = +x[0], m = +x[1];
+        var suffix = h >= 12 ? 'p. m.' : 'a. m.';
+        var hh = h % 12 || 12;
+        return hh + ':' + String(m).padStart(2, '0') + ' ' + suffix;
+    }
+    var st = openState();
+    document.querySelectorAll('[data-open-status]').forEach(function (el) {
+        if (!st) { el.remove(); return; }
+        el.classList.add(st.open ? 'is-open' : 'is-closed');
+        el.textContent = st.open ? 'Abierto ahora · hasta las ' + prettyTime(st.closes) : 'Cerrado ahora · abre ' + prettyTime(st.opens);
+    });
+
+    /* ---------- Redes sociales ---------- */
+    var ICONS = {
+        facebook: '<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7H16l.5-4h-3V8.9c0-.6.3-.9 1-.9z"/>',
+        instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/>',
+        tiktok: '<path d="M16.5 3c.4 2.3 1.9 3.8 4.2 4v3.4c-1.6 0-3-.5-4.2-1.3v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.5a2.3 2.3 0 1 0 1.4 2.1V3h3.4z"/>'
+    };
+    document.querySelectorAll('[data-social]').forEach(function (box) {
+        var s = cfg.social || {};
+        box.innerHTML = Object.keys(ICONS).filter(function (k) { return s[k]; }).map(function (k) {
+            return '<a href="' + SC.esc(s[k]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + k + '">' +
+                '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">' + ICONS[k] + '</svg></a>';
+        }).join('');
+    });
+
+    /* ---------- Menú móvil ---------- */
+    var toggle = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('site-nav');
+    var overlay = document.querySelector('.nav-overlay');
+    function setMenu(open) {
+        if (!toggle || !nav) return;
+        document.body.classList.toggle('nav-open', open);
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-        syncInert();
-    });
+    }
+    if (toggle && nav) {
+        toggle.addEventListener('click', function () { setMenu(!document.body.classList.contains('nav-open')); });
+        nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+        if (overlay) overlay.addEventListener('click', function () { setMenu(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+        window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
+    }
 
-    links.forEach(link => link.addEventListener('click', closeMenu));
+    /* ---------- Header al hacer scroll ---------- */
+    var header = document.querySelector('.site-header');
+    var ticking = false;
+    function onScroll() {
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+        ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && isOpen()) {
-            closeMenu();
-            toggle.focus();
+    /* ---------- Enlace activo en la navegación ---------- */
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('#site-nav a[href^="#"]:not(.nav-cta)'));
+    if (navLinks.length && 'IntersectionObserver' in window) {
+        var linkFor = {};
+        navLinks.forEach(function (a) { linkFor[a.getAttribute('href').slice(1)] = a; });
+        var active = null;
+        var navIO = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (!en.isIntersecting) return;
+                var a = linkFor[en.target.id];
+                if (!a || a === active) return;
+                if (active) active.removeAttribute('aria-current');
+                active = a;
+                active.setAttribute('aria-current', 'true');
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        Object.keys(linkFor).forEach(function (id) {
+            var sec = document.getElementById(id);
+            if (sec) navIO.observe(sec);
+        });
+    }
+
+    /* ---------- Animación al aparecer ---------- */
+    SC.observeReveal = function (root) {
+        var els = (root || document).querySelectorAll('.reveal:not(.is-visible)');
+        if (SC.reduceMotion || !('IntersectionObserver' in window)) {
+            els.forEach(function (el) { el.classList.add('is-visible'); });
+            return;
         }
-    });
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (el) { io.observe(el); });
+    };
 
-    mq.addEventListener('change', syncInert);
-    syncInert();
-}
-
-/**
- * Año actual del footer
- */
-function updateFooterYear() {
-    const yearEl = document.getElementById('current-year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
-}
-
-/**
- * Generador de links de WhatsApp
- */
-function initWhatsAppLinks() {
-    const config = window.siteConfig;
-    if (!config || !config.messages) return;
-
-    document.querySelectorAll('[data-whatsapp]:not(.btn-buy-ws)').forEach(el => {
-        el.addEventListener('click', (e) => {
+    /* ---------- Formularios que envían a WhatsApp ---------- */
+    document.querySelectorAll('form[data-wa-form]').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
             e.preventDefault();
-            const type = el.getAttribute('data-whatsapp');
-            const message = config.messages[type] || config.messages.general;
-            const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank', 'noopener');
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            var lines = [form.getAttribute('data-intro') || 'Hola, les escribo desde la web.'];
+            form.querySelectorAll('[data-label]').forEach(function (f) {
+                if ((f.type === 'radio' || f.type === 'checkbox') && !f.checked) return;
+                var v = (f.value || '').trim();
+                if (v && f.type === 'date') {
+                    var dp = v.split('-');
+                    var dd = new Date(+dp[0], +dp[1] - 1, +dp[2]);
+                    var wd = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dd.getDay()];
+                    v = wd + ' ' + dp[2] + '/' + dp[1] + '/' + dp[0];
+                }
+                if (v) lines.push('• ' + f.getAttribute('data-label') + ': ' + v);
+            });
+            window.open(SC.waUrl(lines.join('\n')), '_blank', 'noopener');
+            var ok = form.querySelector('.form-status');
+            if (ok) ok.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo presiona enviar.';
         });
     });
-}
 
-/**
- * Oculta el botón flotante mientras se ve el formulario de contacto
- * para que no tape el botón de reserva.
- */
-function initWhatsAppFloat() {
-    const float = document.querySelector('.whatsapp-float');
-    const contact = document.getElementById('contacto');
-    if (!float || !contact || !('IntersectionObserver' in window)) return;
+    /* ---------- Año del footer ---------- */
+    document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            float.classList.toggle('is-hidden', entry.isIntersecting);
-        });
-    }, { threshold: 0.35 });
-
-    observer.observe(contact);
-}
+    /* Después de que catalog.js dibuje su contenido */
+    document.addEventListener('DOMContentLoaded', function () { SC.observeReveal(); });
+})();
