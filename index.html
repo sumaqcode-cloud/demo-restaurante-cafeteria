@@ -22,6 +22,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/portada.css">
     <script src="config/site-config.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/catalog.js" defer></script>
@@ -79,40 +80,27 @@
 
         <!-- HERO -->
         <section class="hero" id="inicio">
-            <div class="container hero-inner">
-                <div class="hero-copy">
-                    <p class="overline"><span class="live-dot" aria-hidden="true"></span>Café de especialidad · Arequipa</p>
-                    <h1>Buen café,<br><em>buen momento.</em></h1>
-                    <p class="hero-lead">Un rincón cálido en el centro de Arequipa para desayunar sin apuro, almorzar algo rico o quedarte la tarde con un filtrado y un buen postre.</p>
+            <div class="carta-cover">
+                <header class="cover-head">
+                    <h1>La Terraza</h1>
+                    <p>Café de especialidad, desayunos y postres en el centro de Arequipa</p>
+                </header>
+                <figure class="cover-photo">
+                    <picture>
+                        <source media="(max-width: 760px)" srcset="assets/images/hero/taza-mesa-900.webp">
+                        <img src="assets/images/hero/taza-mesa.webp" alt="Un flat white con latte art sobre una mesa de madera, visto desde arriba" width="1800" height="1200" fetchpriority="high">
+                    </picture>
+                </figure>
+                <div class="cover-foot">
+                    <span class="status" data-open-status></span>
                     <div class="hero-actions">
-                        <a href="#reserva" class="btn btn-terra">Reservar mesa</a>
-                        <a href="#carta" class="btn btn-line">Ver la carta</a>
+                        <a href="#carta" class="btn btn-terra">Ver la carta</a>
+                        <a href="#reserva" class="btn btn-line">Reservar mesa</a>
                     </div>
-                    <ul class="hero-facts" data-hero-facts></ul>
-                    <div class="hero-meta">
-                        <div class="rating">
-                            <strong data-rating-score>4.8</strong>
-                            <span class="stars" aria-hidden="true">★★★★★</span>
-                            <small data-rating-text>327 reseñas en Google</small>
-                        </div>
-                        <span class="status" data-open-status></span>
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <figure class="arch arch-main">
-                        <img src="assets/images/hero/hero.jpg" alt="Tres tazas de café de La Terraza brindando sobre una mesa de madera" width="1200" height="1500" fetchpriority="high">
-                    </figure>
-                    <figure class="arch-circle">
-                        <img src="assets/images/hero/hero-detail.jpg" alt="Latte art de la casa en una taza blanca" width="900" height="900">
-                    </figure>
-                    <div class="hero-note">
-                        <span>Hoy recomendamos</span>
-                        <strong>Flat white</strong>
-                    </div>
-                    <div class="hero-stamp" aria-hidden="true">
-                        <span>Tueste propio</span>
-                        <strong>cada semana</strong>
+                    <div class="rating">
+                        <strong data-rating-score>4.8</strong>
+                        <span class="stars" aria-hidden="true">★★★★★</span>
+                        <small data-rating-text>327 reseñas en Google</small>
                     </div>
                 </div>
             </div>
@@ -357,7 +345,7 @@
 
         <div class="container footer-bottom">
             <p>© <span data-year>2026</span> La Terraza Café. Negocio ficticio de demostración.</p>
-            <p>Demo creada por <a href="https://sumaqcodestudio.com/" target="_blank" rel="noopener">SumaqCodeStudio</a> · ¿Quieres una así? <a href="https://wa.me/51945625991?text=Hola%2C%20vi%20la%20demo%20de%20cafeter%C3%ADa%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Escríbenos</a></p>
+            <p>Demo creada por <a href="https://sumaqcodestudio.com/" target="_blank" rel="noopener">SumaqCodeStudio</a> · ¿Quieres una así? <a href="https://wa.me/51945625991?text=Hola%2C%20vi%20la%20demo%20de%20cafeter%C3%ADa%20y%20quiero%20una%20web%20as%C3%AD" target="_blank" rel="noopener">Escríbenos</a> · <a href="creditos.html">Créditos fotográficos</a></p>
         </div>
     </footer>
 
