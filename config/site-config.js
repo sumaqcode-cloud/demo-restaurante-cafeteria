@@ -253,7 +253,7 @@ window.siteConfig = {
 
     /* ---------- Galería ---------- */
     gallery: [
-        { image: 'assets/images/gallery/gallery-1.jpg', alt: 'Salón amplio de La Terraza Café con mesas de madera', caption: 'El salón, por la mañana' },
+        { image: 'assets/images/about/interior.jpg', alt: 'Salón amplio de La Terraza Café con mesas de madera', caption: 'El salón, por la mañana' },
         { image: 'assets/images/gallery/gallery-2.jpg', alt: 'Barista preparando café filtrado en la barra', caption: 'La barra de filtrados' },
         { image: 'assets/images/gallery/gallery-5.jpg', alt: 'Dos tazas de café con leche entre plantas', caption: 'Café entre plantas' },
         { image: 'assets/images/gallery/gallery-3.jpg', alt: 'Mesa con prensa francesa junto a la ventana', caption: 'La mesa junto a la ventana' },
